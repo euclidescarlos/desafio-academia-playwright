@@ -11,6 +11,15 @@ Given('que cadastrei um novo usuário pela API', async ({ request, ctx }) => {
   expect(resposta.status()).toBe(201);
 });
 
+//Desafio API GIVEN
+
+Given('que faço login pela API', async ({ request, ctx }) => {
+  const usuariosApi = new UsuariosApi(request);
+  ctx.resposta = await usuariosApi.login(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
+  ctx.corpo = await ctx.resposta.json();
+  ctx.token = ctx.corpo.accessToken;
+});
+
 When('cadastro um novo usuário pela API', async ({ request, ctx }) => {
   ctx.usuario = gerarUsuario();
   const usuariosApi = new UsuariosApi(request);
@@ -40,6 +49,14 @@ When('consulto a minha conta pela API', async ({ request, ctx }) => {
 When('consulto a conta pela API sem token', async ({ request, ctx }) => {
   const contaApi = new ContaApi(request);
   ctx.resposta = await contaApi.consultarSemToken();
+  ctx.corpo = await ctx.resposta.json();
+});
+
+//desafio API WHEN
+
+When('deposito {int} pela API', async ({request, ctx}, valor) => {
+  const contaApi = new ContaApi(request);
+  ctx.resposta = await contaApi.depositar(ctx.token, valor, 'Deposito');
   ctx.corpo = await ctx.resposta.json();
 });
 
