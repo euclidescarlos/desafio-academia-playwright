@@ -2,7 +2,7 @@
 
 Testes automatizados da plataforma [Testa aí QA](https://projeto-front-automacao.vercel.app/), feitos durante a Academia QE Accenture 2026!
 
-##Sobre o projeto 💻
+## Sobre o projeto 💻
 O projeto conta com automações de testes de algumas das principais funcionalidades do site como: Acesso ao site (@Acesso), Login (@login), Cadastro com usuário aleatório (@cadastro), dentre outros.
 
 Também conta com alguns testes via API, diretamente no api.feature, dentre esses: Login, Cadastro, Consulta por Token, etc.
